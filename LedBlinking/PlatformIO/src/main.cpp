@@ -1,26 +1,39 @@
 #include <Arduino.h>
 
-const int mystop = 1000;
+const int NUM_LEDS = 4;
+const int NUM_BUTTONS = 4;
+
+const uint8_t buttons[NUM_BUTTONS] = {D2, D4, D7, D8};
+const uint8_t leds[NUM_LEDS] = {A0, A1, A2, A3};
 
 void setup() {
-  pinMode(A0, OUTPUT);
-  pinMode(A1, OUTPUT);
 
-  Serial.begin(115200);          // must match monitor_speed in platformio.ini file
+  for (int i = 0; i < 4; i++) {
+    pinMode(buttons[i], INPUT_PULLUP);
+    pinMode(leds[i], OUTPUT);
+    digitalWrite(leds[i], LOW);
+  }
+  
+  Serial.begin(115200); // must match monitor_speed in platformio.ini file
   Serial.println("Program started");
 }
 
+void Led_Set(int n, bool state){
+    digitalWrite(leds[n], state);
+}
+
+void show_level(int level) {
+	for (int i = 0; i < NUM_LEDS; i++) {
+		Led_Set(i, (level >> (NUM_LEDS - 1 - i)) & 1);
+	}
+
+}
+
 void loop() {
-  Serial.println("LED0 on");
-  digitalWrite(A0, HIGH);
-  delay(mystop);
-  Serial.println("LED0 off");
-  digitalWrite(A0, LOW);
-  delay(mystop);
-  Serial.println("LED1 on");
-  digitalWrite(A1, HIGH);
-  delay(mystop);
-  Serial.println("LED1 off");
-  digitalWrite(A1, LOW);
-  delay(mystop);
+
+  for (int i = 0; i < 4; i++) {
+    bool pressed = (digitalRead(buttons[i]) == LOW);
+    digitalWrite(leds[i], pressed);
+  }
+
 }
