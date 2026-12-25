@@ -11,6 +11,6 @@ const int SERIAL_SPEED = 9600;      // must match monitor_speed in platformio.in
 
 // Defines which pins are used on the board
 const uint8_t leds[NUM_LEDS] = {A0};
-const uint8_t buttons[NUM_BUTTONS] = {D2, D7};
+const uint8_t buttons[NUM_BUTTONS] = {D2, D4};
 
 #endif
